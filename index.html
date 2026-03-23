@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calcify Ultra</title>
+
+<style>
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --btn: #334155;
+  --text: #fff;
+}
+
+.light {
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --btn: #e2e8f0;
+  --text: #000;
+}
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background: var(--bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  transition: 0.3s;
+}
+
+.calculator {
+  width: 360px;
+  background: var(--card);
+  border-radius: 20px;
+  padding: 15px;
+  box-shadow: 0 0 30px rgba(0,0,0,0.4);
+}
+
+.display {
+  <ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-XXXX"
+     data-ad-slot="XXXX"
+     data-ad-format="auto"></ins>
+
+<script>
+(adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+  font-size: 2em;
+  padding: 15px;
+  text-align: right;
+  background: black;
+  color: #0f0;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  overflow-x: auto;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+button {
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: var(--btn);
+  color: var(--text);
+  font-size: 1em;
+  cursor: pointer;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5,1fr);
+  gap: 8px;
+}
+
+.operator { background: #6366f1; color:white;}
+.equal { background: #22c55e; grid-column: span 2;}
+.func { background: #0ea5e9;}
+.clear { background: #ef4444;}
+
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+  
+  <div class="topbar">
+    <button onclick="toggleTheme()">🌗</button>
+    <button onclick="clearMemory()">MC</button>
+  </div>
+
+  <div class="display" id="display">0</div>
+
+  <div class="grid">
+    <button class="func" onclick="func('sin')">sin</button>
+    <button class="func" onclick="func('cos')">cos</button>
+    <button class="func" onclick="func('tan')">tan</button>
+    <button class="func" onclick="func('log')">log</button>
+    <button class="func" onclick="func('ln')">ln</button>
+
+    <button class="func" onclick="insert('Math.PI')">π</button>
+    <button class="func" onclick="insert('Math.E')">e</button>
+    <button onclick="append('(')">(</button>
+    <button onclick="append(')')">)</button>
+    <button class="operator" onclick="append('/')">÷</button>
+
+    <button onclick="append('7')">7</button>
+    <button onclick="append('8')">8</button>
+    <button onclick="append('9')">9</button>
+    <button class="operator" onclick="append('*')">×</button>
+    <button onclick="memoryAdd()">M+</button>
+
+    <button onclick="append('4')">4</button>
+    <button onclick="append('5')">5</button>
+    <button onclick="append('6')">6</button>
+    <button class="operator" onclick="append('-')">−</button>
+    <button onclick="memoryRecall()">MR</button>
+
+    <button onclick="append('1')">1</button>
+    <button onclick="append('2')">2</button>
+    <button onclick="append('3')">3</button>
+    <button class="operator" onclick="append('+')">+</button>
+    <button onclick="memorySub()">M-</button>
+
+    <button onclick="append('0')">0</button>
+    <button onclick="append('.')">.</button>
+    <button onclick="del()">⌫</button>
+    <button class="equal" onclick="calc()">=</button>
+  </div>
+
+</div>
+
+<script>
+let display = document.getElementById("display");
+let memory = 0;
+
+function append(val){
+  if(display.innerText==="0") display.innerText="";
+  display.innerText+=val;
+}
+
+function insert(val){
+  display.innerText = val;
+}
+
+function del(){
+  display.innerText = display.innerText.slice(0,-1)||"0";
+}
+
+function func(f){
+  try{
+    let x = eval(display.innerText);
+    let res;
+    if(f==="sin") res = Math.sin(x);
+    if(f==="cos") res = Math.cos(x);
+    if(f==="tan") res = Math.tan(x);
+    if(f==="log") res = Math.log10(x);
+    if(f==="ln") res = Math.log(x);
+    display.innerText = res;
+  }catch{
+    display.innerText="Error";
+  }
+}
+
+function calc(){
+  try{
+    let exp = display.innerText.replace("^","**");
+    display.innerText = eval(exp);
+  }catch{
+    display.innerText="Error";
+  }
+}
+
+function toggleTheme(){
+  document.body.classList.toggle("light");
+}
+
+function memoryAdd(){
+  memory += Number(display.innerText);
+}
+
+function memorySub(){
+  memory -= Number(display.innerText);
+}
+
+function memoryRecall(){
+  display.innerText = memory;
+}
+
+function clearMemory(){
+  memory = 0;
+}
+</script>
+
+</body>
+</html>
